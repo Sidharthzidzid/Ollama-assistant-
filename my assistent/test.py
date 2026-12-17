@@ -34,7 +34,7 @@ async def listen():
             return ""
 
 async def get_weather(location):
-    apiKey = "REPLACE_WITH_YOUR_API_KEY"  # Replace with your actual API key
+    apiKey = "Replace with your actual API key"  # Replace with your actual API key
     url = f"https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/{location}?unitGroup=metric&key={apiKey}"
     try:
         response = requests.get(url)
