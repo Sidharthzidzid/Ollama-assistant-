@@ -34,7 +34,10 @@ async def listen():
             return ""
 
 async def get_weather(location):
-    apiKey = "Replace with your actual API key"  # Replace with your actual API key
+    apiKey = os.getenv("VISUAL_CROSSING_API_KEY")
+    if not apiKey:
+        await speak("Weather API key is not configured.")
+        return
     url = f"https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/{location}?unitGroup=metric&key={apiKey}"
     try:
         response = requests.get(url)
@@ -46,7 +49,10 @@ async def get_weather(location):
         await speak(f"I couldn't retrieve the weather information for {location}. Error: {e}")
 
 async def get_news(city):
-    apiKey = "REPLACE_WITH_YOUR_API_KEY"  # Replace with your actual API key
+    apiKey = os.getenv("NEWS_API_KEY")
+    if not apiKey:
+        await speak("News API key is not configured.")
+        return
     url = f'https://newsapi.org/v2/everything?q={city}&apiKey={apiKey}'
     try:
         response = requests.get(url)
